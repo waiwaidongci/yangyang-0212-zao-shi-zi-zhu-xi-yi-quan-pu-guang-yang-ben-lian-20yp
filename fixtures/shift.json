@@ -1,0 +1,121 @@
+[
+  {
+    "command": "impression-feature-view",
+    "body": {
+      "impression": "imp-a"
+    },
+    "expect": {
+      "features": {
+        "queued": 2,
+        "sampled": 95
+      },
+      "offer_revision": 1
+    },
+    "role": "viewer",
+    "capture": "02-clock-correct-feature",
+    "status": 200
+  },
+  {
+    "command": "observe-wash-offer",
+    "body": {
+      "impression": "imp-d",
+      "offer": "evening",
+      "visitor": 100,
+      "channel": "kiosk",
+      "happened": 110,
+      "observed": 110,
+      "minute": 1090
+    },
+    "expect": {
+      "state": "excluded",
+      "reason": "dirty_visitor"
+    },
+    "role": "operator",
+    "capture": "03-bad-visitor",
+    "status": 200
+  },
+  {
+    "command": "freeze-wash-training-set",
+    "body": {
+      "snapshot": "morning",
+      "offer": "evening",
+      "asof": 166
+    },
+    "expect": {
+      "error": "forbidden"
+    },
+    "role": "viewer",
+    "capture": null,
+    "status": 403
+  },
+  {
+    "command": "freeze-wash-training-set",
+    "body": {
+      "snapshot": "morning",
+      "offer": "evening",
+      "asof": 166
+    },
+    "expect": {
+      "entries": 2,
+      "state": "frozen"
+    },
+    "role": "admin",
+    "capture": null,
+    "status": 200
+  },
+  {
+    "command": "freeze-wash-training-set",
+    "body": {
+      "snapshot": "later",
+      "offer": "evening",
+      "asof": 179
+    },
+    "expect": {
+      "entries": 2,
+      "state": "frozen"
+    },
+    "role": "admin",
+    "capture": null,
+    "status": 200
+  },
+  {
+    "command": "compare-wash-snapshots",
+    "body": {
+      "baseline": "morning",
+      "candidate": "later"
+    },
+    "expect": {
+      "additions": [],
+      "label_changes": [
+        {
+          "impression": "imp-b",
+          "observed_conversion": 1
+        }
+      ]
+    },
+    "role": "operator",
+    "capture": "04-late-redemption",
+    "status": 200
+  },
+  {
+    "command": "read-wash-snapshot",
+    "body": {
+      "snapshot": "morning"
+    },
+    "expect": {
+      "rows": [
+        {
+          "impression": "imp-a",
+          "observed_conversion": 0
+        },
+        {
+          "impression": "imp-b",
+          "observed_conversion": 0
+        }
+      ]
+    },
+    "role": "viewer",
+    "capture": "05-frozen-rows",
+    "status": 200
+  }
+]

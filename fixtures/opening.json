@@ -1,0 +1,84 @@
+[
+  {
+    "command": "register-laundromat",
+    "body": {
+      "site": "OAK",
+      "neighborhood": "North Pier",
+      "opens": 360,
+      "closes": 1380
+    }
+  },
+  {
+    "command": "open-wash-offer",
+    "body": {
+      "offer": "evening",
+      "site": "OAK"
+    }
+  },
+  {
+    "command": "publish-wash-terms",
+    "body": {
+      "offer": "evening",
+      "at": 90,
+      "expected": 0,
+      "window": 50,
+      "late": 10,
+      "cents": 200
+    }
+  },
+  {
+    "command": "log-washer-signal",
+    "body": {
+      "site": "OAK",
+      "sampled": 95,
+      "available": 95,
+      "queue": 2,
+      "minutes": 8
+    }
+  },
+  {
+    "command": "log-washer-signal",
+    "body": {
+      "site": "OAK",
+      "sampled": 100,
+      "available": 103,
+      "queue": 8,
+      "minutes": 17
+    }
+  },
+  {
+    "command": "observe-wash-offer",
+    "body": {
+      "impression": "imp-a",
+      "offer": "evening",
+      "visitor": "vis-usa",
+      "channel": "kiosk",
+      "happened": 100,
+      "observed": 102,
+      "minute": 1080
+    }
+  },
+  {
+    "command": "observe-wash-offer",
+    "body": {
+      "impression": "imp-b",
+      "offer": "evening",
+      "visitor": "vis-usa",
+      "channel": "app",
+      "happened": 105,
+      "observed": 108,
+      "minute": 1090
+    }
+  },
+  {
+    "command": "redeem-wash-coupon",
+    "body": {
+      "receipt": "receipt-late",
+      "impression": "imp-b",
+      "visitor": "vis-usa",
+      "redeemed": 151,
+      "received": 178,
+      "cents": 200
+    }
+  }
+]

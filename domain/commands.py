@@ -1,0 +1,60 @@
+"""Connect authenticated command names to the service's domain operations."""
+from domain import campaigns, exposures, signals, redemptions, samples
+
+ALL = ("viewer", "operator", "admin")
+TEAM = ("operator", "admin")
+ADMIN = ("admin",)
+
+OPERATIONS = {
+    'register-laundromat': (campaigns.site, ADMIN),
+    'open-wash-offer': (campaigns.offer, ADMIN),
+    'publish-wash-terms': (campaigns.publish, ADMIN),
+    'retire-wash-offer': (campaigns.stop, ADMIN),
+    'inspect-wash-offer': (campaigns.inspect, ALL),
+    'list-wash-term-windows': (campaigns.terms_history, TEAM),
+    'observe-wash-offer': (exposures.ingest, TEAM),
+    'view-impression': (exposures.inspect, TEAM),
+    'exposure-intake-health': (exposures.gap_report, TEAM),
+    'exposure-latency': (exposures.latency, TEAM),
+    'count-visitor-touches': (exposures.candidate_count, TEAM),
+    'log-washer-signal': (signals.collect, TEAM),
+    'correct-washer-signal': (signals.adjust, TEAM),
+    'impression-feature-view': (signals.impression_features, ALL),
+    'washer-signal-history': (signals.diagnose, TEAM),
+    'washer-queue-state': (signals.live_machine_state, ALL),
+    'redeem-wash-coupon': (redemptions.redeem, TEAM),
+    'void-wash-redemption': (redemptions.void, ADMIN),
+    'attribution-receipts': (redemptions.inspect, TEAM),
+    'audit-wash-receipt': (redemptions.audit, TEAM),
+    'preview-voucher-attribution': (redemptions.preview_attribution, TEAM),
+    'preview-wash-training-set': (samples.preview, TEAM),
+    'freeze-wash-training-set': (samples.freeze, ADMIN),
+    'read-wash-snapshot': (samples.export, ALL),
+    'compare-wash-snapshots': (samples.compare, TEAM),
+    'snapshot-feature-coverage': (samples.coverage, TEAM),
+}
+
+NO_REPLAY = frozenset(['publish-wash-terms',
+ 'retire-wash-offer',
+ 'inspect-wash-offer',
+ 'list-wash-term-windows',
+ 'observe-wash-offer',
+ 'view-impression',
+ 'exposure-intake-health',
+ 'exposure-latency',
+ 'count-visitor-touches',
+ 'log-washer-signal',
+ 'correct-washer-signal',
+ 'impression-feature-view',
+ 'washer-signal-history',
+ 'washer-queue-state',
+ 'redeem-wash-coupon',
+ 'void-wash-redemption',
+ 'attribution-receipts',
+ 'audit-wash-receipt',
+ 'preview-voucher-attribution',
+ 'preview-wash-training-set',
+ 'freeze-wash-training-set',
+ 'read-wash-snapshot',
+ 'compare-wash-snapshots',
+ 'snapshot-feature-coverage'])
